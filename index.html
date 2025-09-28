@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Photo & Videography Club</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#ff6b6b;
+      --accent-light:#ff8a5b;
+      --muted:rgba(255,255,255,0.7);
+      --text-light:rgba(255,255,255,0.9);
+      --border:rgba(255,255,255,0.1);
+      --radius:14px;
+      --max-width:1200px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:linear-gradient(180deg,#071021 0%, #0b1220 100%);color:#fff;line-height:1.6}
+
+    /* Header & Navigation */
+    .header{
+      position:fixed;
+      top:0;
+      width:100%;
+      background:rgba(11,18,32,0.95);
+      backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--border);
+      z-index:1000;
+      padding:16px 0;
+    }
+
+    .nav-container{
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:0 24px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      font-size:1.4rem;
+      font-weight:700;
+      color:#fff;
+      text-decoration:none;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .logo::before{
+      content:"📸";
+      font-size:1.2rem;
+    }
+
+    .nav-menu{
+      display:flex;
+      list-style:none;
+      margin:0;
+      padding:0;
+      gap:32px;
+    }
+
+    .nav-link{
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:500;
+      transition:color 0.3s ease;
+      padding:8px 0;
+    }
+
+    .nav-link:hover, .nav-link:focus{
+      color:#fff;
+    }
+
+    .mobile-menu-toggle{
+      display:none;
+      background:none;
+      border:none;
+      color:#fff;
+      font-size:1.5rem;
+      cursor:pointer;
+      padding:8px;
+    }
+
+    /* Main Content */
+    main{
+      margin-top:80px;
+      min-height:calc(100vh - 160px);
+    }
+
+    .section{
+      padding:60px 0;
+    }
+
+    .container{
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:0 24px;
+    }
+
+    /* Hero Section */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 560px;
+      gap:40px;
+      align-items:center;
+      background:linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      padding:40px;
+      border-radius:var(--radius);
+      box-shadow:0 20px 60px rgba(2,6,23,0.4);
+      margin:40px 0;
+    }
+
+    .hero-content h1{
+      font-size:clamp(2rem, 4vw, 3.2rem);
+      line-height:1.1;
+      margin:0 0 20px;
+      background:linear-gradient(135deg, #fff, var(--muted));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+
+    .hero-content .lead{
+      color:var(--muted);
+      margin:0 0 32px;
+      font-size:clamp(1rem,2vw,1.2rem);
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:16px;
+      margin-bottom:24px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      appearance:none;
+      border:0;
+      padding:16px 24px;
+      border-radius:12px;
+      font-weight:600;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      transition:all 0.3s ease;
+      font-size:1rem;
+      min-width:140px;
+      white-space:nowrap;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,var(--accent),var(--accent-light));
+      color:#081020;
+      box-shadow:0 8px 25px rgba(255,107,107,0.25);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-2px);
+      box-shadow:0 12px 35px rgba(255,107,107,0.35);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,0.05);
+      color:var(--text-light);
+      border:1px solid var(--border);
+      backdrop-filter:blur(10px);
+    }
+
+    .btn-secondary:hover{
+      background:rgba(255,255,255,0.1);
+      border-color:rgba(255,255,255,0.2);
+    }
+
+    .hero-image{
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 20px 60px rgba(2,6,23,0.4);
+    }
+
+    .hero-image img{
+      width:100%;
+      height:400px;
+      object-fit:cover;
+      display:block;
+    }
+
+    /* About Section */
+    .about{
+      background:rgba(255,255,255,0.02);
+    }
+
+    .about-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .about-content h2{
+      font-size:clamp(1.8rem,3vw,2.4rem);
+      margin:0 0 24px;
+      color:#fff;
+    }
+
+    .about-content p{
+      color:var(--muted);
+      margin:0 0 20px;
+      font-size:1.1rem;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:24px;
+      margin-top:40px;
+    }
+
+    .stat{
+      text-align:center;
+      padding:24px;
+      background:rgba(255,255,255,0.03);
+      border-radius:12px;
+      border:1px solid var(--border);
+    }
+
+    .stat-number{
+      font-size:2rem;
+      font-weight:700;
+      color:var(--accent);
+      display:block;
+    }
+
+    .stat-label{
+      color:var(--muted);
+      font-size:0.9rem;
+      margin-top:4px;
+    }
+
+    /* Activities Section */
+    .activities-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:32px;
+      margin-top:40px;
+    }
+
+    .activity-card{
+      background:var(--card);
+      padding:32px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      transition:transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .activity-card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 20px 60px rgba(2,6,23,0.3);
+    }
+
+    .activity-icon{
+      font-size:2.5rem;
+      margin-bottom:16px;
+      display:block;
+    }
+
+    .activity-card h3{
+      margin:0 0 12px;
+      color:#fff;
+      font-size:1.3rem;
+    }
+
+    .activity-card p{
+      color:var(--muted);
+      margin:0;
+    }
+
+    /* Join Section */
+    .join{
+      background:linear-gradient(135deg, rgba(255,107,107,0.1), rgba(255,138,91,0.05));
+      text-align:center;
+    }
+
+    .join h2{
+      font-size:clamp(1.8rem,3vw,2.4rem);
+      margin:0 0 16px;
+    }
+
+    .join p{
+      color:var(--muted);
+      font-size:1.1rem;
+      max-width:600px;
+      margin:0 auto 32px;
+    }
+
+    /* Footer */
+    .footer{
+      background:rgba(0,0,0,0.4);
+      padding:40px 0 20px;
+      border-top:1px solid var(--border);
+    }
+
+    .footer-content{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:40px;
+      margin-bottom:32px;
+    }
+
+    .footer-section h3{
+      margin:0 0 16px;
+      color:#fff;
+      font-size:1.2rem;
+    }
+
+    .footer-section p, .footer-section a{
+      color:var(--muted);
+      text-decoration:none;
+      margin:0 0 8px;
+      display:block;
+    }
+
+    .footer-section a:hover{
+      color:#fff;
+    }
+
+    .footer-bottom{
+      text-align:center;
+      padding-top:20px;
+      border-top:1px solid var(--border);
+      color:var(--muted);
+    }
+
+    /* Responsive Design */
+    @media (max-width:968px){
+      .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+      }
+      
+      .hero-image{
+        order:-1;
+      }
+      
+      .about-grid{
+        grid-template-columns:1fr;
+        gap:40px;
+      }
+      
+      .stats{
+        grid-template-columns:repeat(2,1fr);
+      }
+    }
+
+    @media (max-width:768px){
+      .nav-menu{
+        position:fixed;
+        top:100%;
+        left:0;
+        width:100%;
+        background:rgba(11,18,32,0.98);
+        backdrop-filter:blur(20px);
+        flex-direction:column;
+        padding:20px 24px;
+        gap:16px;
+        transform:translateY(-100%);
+        opacity:0;
+        visibility:hidden;
+        transition:all 0.3s ease;
+      }
+      
+      .nav-menu.active{
+        transform:translateY(0);
+        opacity:1;
+        visibility:visible;
+      }
+      
+      .mobile-menu-toggle{
+        display:block;
+      }
+      
+      .hero-actions{
+        flex-direction:column;
+        align-items:stretch;
+      }
+      
+      .btn{
+        width:100%;
+      }
+      
+      .stats{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media (max-width:480px){
+      .container{
+        padding:0 16px;
+      }
+      
+      .hero{
+        padding:24px;
+        margin:20px 0;
+      }
+      
+      .section{
+        padding:40px 0;
+      }
+      
+      .activity-card{
+        padding:24px;
+      }
+    }
+
+    /* Animations */
+    .fade-up{
+      transform:translateY(20px);
+      opacity:0;
+      animation:fadeUp 0.6s ease forwards;
+    }
+
+    .fade-up.delay-1{animation-delay:0.1s}
+    .fade-up.delay-2{animation-delay:0.2s}
+    .fade-up.delay-3{animation-delay:0.3s}
+
+    @keyframes fadeUp{
+      to{
+        transform:translateY(0);
+        opacity:1;
+      }
+    }
+
+    /* Focus styles for accessibility */
+    .btn:focus, .nav-link:focus{
+      outline:2px solid var(--accent);
+      outline-offset:2px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header with Navigation -->
+  <header class="header">
+    <div class="nav-container">
+      <a href="#home" class="logo">Photo Club</a>
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#activities" class="nav-link">Activities</a></li>
+          <li><a href="#gallery" class="nav-link">Gallery</a></li>
+          <li><a href="#join" class="nav-link">Join</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle mobile menu">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="section">
+      <div class="container">
+        <div class="hero fade-up">
+          <div class="hero-content">
+            <h1>Photo & Videography Club</h1>
+            <p class="lead">Capture stories, learn new techniques, and collaborate on shoots — whether you're into portraits, events, or cinematic video. Join our community of passionate visual storytellers.</p>
+            
+            <div class="hero-actions">
+              <a href="#join" class="btn btn-primary">Join the Club</a>
+              <a href="#gallery" class="btn btn-secondary">View Gallery</a>
+            </div>
+            
+            <p style="color:var(--muted);font-size:0.95rem;margin:0">
+              📅 <strong>Next meeting:</strong> Every Saturday at 2 PM<br>
+              🎯 All skill levels welcome
+            </p>
+          </div>
+
+          <div class="hero-image fade-up delay-1">
+            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1400&auto=format&fit=crop" alt="Photographer with vintage camera capturing a moment">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-content fade-up">
+            <h2>About Our Club</h2>
+            <p>We're a passionate community of photographers and videographers dedicated to exploring the art of visual storytelling. From beginners picking up their first camera to seasoned professionals, everyone has something to learn and share.</p>
+            <p>Our club focuses on hands-on learning, creative collaboration, and building lasting friendships through our shared love of photography and videography.</p>
+            
+            <div class="stats fade-up delay-1">
+              <div class="stat">
+                <span class="stat-number">150+</span>
+                <span class="stat-label">Active Members</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number">24</span>
+                <span class="stat-label">Monthly Workshops</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number">500+</span>
+                <span class="stat-label">Photos Shared</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="hero-image fade-up delay-2">
+            <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?q=80&w=1400&auto=format&fit=crop" alt="Group of photographers on a photo walk">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section id="activities" class="section">
+      <div class="container">
+        <div style="text-align:center;margin-bottom:60px" class="fade-up">
+          <h2 style="font-size:clamp(1.8rem,3vw,2.4rem);margin:0 0 16px">What We Do</h2>
+          <p style="color:var(--muted);font-size:1.1rem;max-width:600px;margin:0 auto">Explore diverse activities designed to enhance your photography and videography skills while building connections with fellow creators.</p>
+        </div>
+
+        <div class="activities-grid">
+          <div class="activity-card fade-up delay-1">
+            <span class="activity-icon">📸</span>
+            <h3>Photo Walks</h3>
+            <p>Explore the city together, practice street photography, and discover new perspectives in familiar places. Every weekend brings a new adventure.</p>
+          </div>
+
+          <div class="activity-card fade-up delay-2">
+            <span class="activity-icon">🎬</span>
+            <h3>Video Projects</h3>
+            <p>Collaborate on short films, documentaries, and creative video projects. Learn about storytelling, editing, and post-production techniques.</p>
+          </div>
+
+          <div class="activity-card fade-up delay-3">
+            <span class="activity-icon">🛠️</span>
+            <h3>Workshops</h3>
+            <p>Monthly technical sessions covering lighting, composition, editing software, and equipment. Led by experienced members and guest professionals.</p>
+          </div>
+
+          <div class="activity-card fade-up delay-1">
+            <span class="activity-icon">🏆</span>
+            <h3>Competitions</h3>
+            <p>Friendly monthly photo and video challenges with themes like "Urban Life," "Nature," and "Portraits." Win prizes and gain recognition.</p>
+          </div>
+
+          <div class="activity-card fade-up delay-2">
+            <span class="activity-icon">🎭</span>
+            <h3>Studio Sessions</h3>
+            <p>Practice portrait photography, product shots, and controlled lighting in our equipped studio space. Available for member bookings.</p>
+          </div>
+
+          <div class="activity-card fade-up delay-3">
+            <span class="activity-icon">🌟</span>
+            <h3>Exhibitions</h3>
+            <p>Showcase your best work in our annual exhibition and participate in local art shows. Build your portfolio and gain exposure.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Join Section -->
+    <section id="join" class="section join">
+      <div class="container">
+        <div class="fade-up" style="text-align:center">
+          <h2>Ready to Join Us?</h2>
+          <p>Whether you're just starting out or you're a seasoned pro, our club welcomes everyone. Connect with like-minded creators and take your skills to the next level.</p>
+          
+          <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:32px">
+            <a href="mailto:join@photoclub.com" class="btn btn-primary">Send Join Request</a>
+            <a href="#contact" class="btn btn-secondary">Get More Info</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Contact Info</h3>
+          <p>📍 Gole Ka Mandir, Gwalior</p>
+          <p>📞 6264677098</p>
+          <p>✉️ amit.akm.18@gmail.com</p>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Meeting Times</h3>
+          <p>Regular Meetings: Saturdays 2-5 PM</p>
+          <p>Photo Walks: Sundays 9 AM</p>
+          <p>Workshops: First Friday of each month</p>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Follow Us</h3>
+          <a href="#" style="color:var(--accent)">Instagram</a>
+          <a href="#" style="color:var(--accent)">Facebook</a>
+          <a href="#" style="color:var(--accent)">YouTube</a>
+          <a href="#" style="color:var(--accent)">Flickr</a>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Resources</h3>
+          <a href="#gallery">Member Gallery</a>
+          <a href="#">Equipment Library</a>
+          <a href="#">Tutorial Archive</a>
+          <a href="#">Event Calendar</a>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2025 Photo & Videography Club · All rights reserved · Capturing moments, creating memories</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    mobileMenuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      mobileMenuToggle.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+    });
+
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        mobileMenuToggle.textContent = '☰';
+      });
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Intersection Observer for animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationPlayState = 'running';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-up').forEach(el => {
+      el.style.animationPlayState = 'paused';
+      observer.observe(el);
+    });
+
+    // Header background on scroll
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('.header');
+      if (window.scrollY > 100) {
+        header.style.background = 'rgba(11,18,32,0.98)';
+      } else {
+        header.style.background = 'rgba(11,18,32,0.95)';
+      }
+    });
+  </script>
+</body>
+</html>
